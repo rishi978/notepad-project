@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Notepad</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+        textarea {
+            width: 80%;
+            height: 300px;
+            font-size: 16px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .buttons {
+            margin-top: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .save-btn { background: #28a745; color: white; }
+        .clear-btn { background: #dc3545; color: white; }
+        .download-btn { background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+    <h2>Simple Online Notepad</h2>
+    <textarea id="notepad" placeholder="Start typing..."></textarea>
+
+    <div class="buttons">
+        <button class="save-btn" onclick="saveText()">Save</button>
+        <button class="clear-btn" onclick="clearText()">Clear</button>
+        <button class="download-btn" onclick="downloadText()">Download</button>
+    </div>
+
+    <script>
+        function saveText() {
+            localStorage.setItem("notepadContent", document.getElementById("notepad").value);
+            alert("Text saved!");
+        }
+
+        function clearText() {
+            document.getElementById("notepad").value = "";
+        }
+
+        function downloadText() {
+            let text = document.getElementById("notepad").value;
+            let blob = new Blob([text], { type: "text/plain" });
+            let anchor = document.createElement("a");
+            anchor.href = URL.createObjectURL(blob);
+            anchor.download = "notepad.txt";
+            anchor.click();
+        }
+
+        // Load saved text when page loads
+        window.onload = function() {
+            let savedText = localStorage.getItem("notepadContent");
+            if (savedText) {
+                document.getElementById("notepad").value = savedText;
+            }
+        };
+    </script>
+
+</body>
+</html>
